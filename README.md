@@ -2,7 +2,6 @@
 
 Application web de gestion du budget mensuel d'un foyer : revenus, dépenses, répartition
 des virements entre les comptes et suivi des enveloppes d'épargne.
-Elle remplace le classeur Excel « Budget » utilisé jusqu'ici, avec les mêmes calculs.
 
 **Version actuelle : 1.3**
 
@@ -32,24 +31,9 @@ Elle remplace le classeur Excel « Budget » utilisé jusqu'ici, avec les mêmes
 - **Affichage adapté au téléphone**, avec une icône pour l'onglet du navigateur et pour le
   raccourci sur l'écran d'accueil iOS.
 
-## Lancer le site
+## Docker
 
-Le site est fait de fichiers HTML, CSS et JavaScript, sans installation. Il faut seulement
-un petit serveur local (Python 3, déjà présent sur macOS) :
-
-```sh
-python3 outils/serveur.py
-```
-
-Les adresses à ouvrir s'affichent au démarrage :
-- sur l'ordinateur : http://127.0.0.1:8000
-- sur un téléphone connecté au même Wi-Fi : `http://<adresse-IP-de-l'ordinateur>:8000`
-
-Arrêt du serveur : Ctrl + C.
-
-### Avec Docker
-
-Le site peut aussi tourner dans un conteneur Docker (serveur nginx), sur toute machine
+Le site tourne dans un conteneur Docker (serveur nginx), sur toute machine
 disposant de Docker et de Docker Compose (processeur Intel ou ARM) :
 
 ```sh
@@ -70,8 +54,7 @@ L'image est construite, testée et publiée automatiquement par GitHub Actions �
 
 Tags disponibles :
 - `latest`, `1`, `1.3`… : versions officielles (`latest` = la plus récente) ;
-- `docker` : version **de test**, reconstruite à chaque envoi sur la branche `docker`.
-  Pour essayer une modification avant sa fusion : `image: ghcr.io/felix-spm/budget:docker`.
+
 
 Le site est alors accessible sur http://127.0.0.1:8080, et depuis le réseau local sur
 `http://<adresse-IP-de-la-machine>:8080`. Le conteneur redémarre automatiquement avec
@@ -136,14 +119,6 @@ services:
       - no-new-privileges:true
 ```
 
-**Règles d'écriture du YAML :**
-- l'indentation se fait **uniquement avec des espaces** (jamais de tabulation), et elle a un
-  sens : tout ce qui est décalé sous `sofix-budget:` concerne ce service ;
-- une liste s'écrit avec un tiret par élément (`- "8080:8080"`) ;
-- tout ce qui suit un `#` est un commentaire ;
-- mettre les valeurs du type `"8080:8080"` ou `"1"` entre guillemets évite que YAML les
-  interprète comme des nombres.
-
 **Dossiers à monter (`volumes`) :** aucun n'est nécessaire. Le conteneur ne stocke aucune
 donnée : les fichiers de budget sont ouverts et enregistrés par le navigateur, sur
 l'appareil de l'utilisateur. Deux montages peuvent toutefois servir :
@@ -159,16 +134,6 @@ l'appareil de l'utilisateur. Deux montages peuvent toutefois servir :
 `NGINX_ENTRYPOINT_QUIET_LOGS: "1"`, qui masque les messages de démarrage dans
 `docker logs`.
 
-**Commandes utiles :**
-
-```sh
-docker compose up -d        # démarrer (télécharge l'image la première fois)
-docker compose pull         # télécharger la dernière version de l'image...
-docker compose up -d        # ...puis redémarrer avec elle
-docker compose logs -f      # suivre le journal (Ctrl + C pour quitter)
-docker compose ps           # état du conteneur (dont "healthy" si le site répond)
-docker compose down         # arrêter et supprimer le conteneur
-```
 
 ## Organisation du code
 
